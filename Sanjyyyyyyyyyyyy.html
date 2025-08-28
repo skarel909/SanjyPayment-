@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanjy - Store - Toko Online Terpercaya</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://files.catbox.moe/0g6muo.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: rgba(25, 118, 210, 0.9);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #fff;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+
+        .store-name {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .product {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            width: 300px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 36px rgba(31, 38, 135, 0.5);
+        }
+
+        .product h2 {
+            color: #64b5f6;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            text-align: center;
+            border-bottom: 2px solid #64b5f6;
+            padding-bottom: 10px;
+        }
+
+        .product .price {
+            color: #4fc3f7;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 15px 0;
+            text-shadow: 0 0 10px rgba(79, 195, 247, 0.5);
+        }
+
+        .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+        }
+
+        .btn-telegram {
+            background: linear-gradient(135deg, #0088cc, #005580);
+            color: white;
+        }
+
+        .btn-home {
+            background: linear-gradient(135deg, #9C27B0, #6A1B9A);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .payment-section {
+            background: rgba(25, 118, 210, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px auto;
+            max-width: 1000px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+        }
+
+        .payment-section h2 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .payment-method {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            width: 250px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .payment-method h3 {
+            color: #64b5f6;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .payment-method img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 2px solid #fff;
+        }
+
+        .payment-method p {
+            font-size: 1.1rem;
+            color: #e3f2fd;
+            word-break: break-all;
+        }
+
+        footer {
+            background: rgba(25, 118, 210, 0.9);
+            text-align: center;
+            padding: 20px;
+            margin-top: auto;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        footer p {
+            font-size: 1rem;
+            color: #e3f2fd;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .product {
+                width: 90%;
+            }
+            
+            .payment-methods {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="https://files.catbox.moe/b1b1ms.jpg" alt="Logo Toko" class="logo">
+            <h1 class="store-name">Sanjy - Store</h1>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="product">
+            <h2>NOKOS ALL NEGARA</h2>
+            <p class="price">Rp 5.000 - Rp 25.000</p>
+            <div class="buttons">
+                <button class="btn btn-whatsapp" onclick="window.open('https://wa.me/6285701881732?text=Halo,%20saya%20tertarik%20dengan%20produk%20NOKOS%20ALL%20NEGARA', '_blank')">
+                    <i class="fab fa-whatsapp"></i> Pesan via WhatsApp
+                </button>
+                <button class="btn btn-telegram" onclick="window.open('https://t.me/Sanjyyyyyy', '_blank')">
+                    <i class="fab fa-telegram"></i> Pesan via Telegram
+                </button>
+                <button class="btn btn-home" onclick="scrollToPayment()">
+                    <i class="fas fa-home"></i> Lihat Pembayaran
+                </button>
+            </div>
+        </div>
+
+        <div class="product">
+            <h2>PANEL PTYRODACTYL</h2>
+            <p class="price">Rp 1.000 - Rp 5.000</p>
+            <div class="buttons">
+                <button class="btn btn-whatsapp" onclick="window.open('https://wa.me/6285701881732?text=Halo,%20saya%20tertarik%20dengan%20produk%20PANEL%20PTYRODACTYL', '_blank')">
+                    <i class="fab fa-whatsapp"></i> Pesan via WhatsApp
+                </button>
+                <button class="btn btn-telegram" onclick="window.open('https://t.me/Sanjyyyyyy', '_blank')">
+                    <i class="fab fa-telegram"></i> Pesan via Telegram
+                </button>
+                <button class="btn btn-home" onclick="scrollToPayment()">
+                    <i class="fas fa-home"></i> Lihat Pembayaran
+                </button>
+            </div>
+        </div>
+
+        <div class="product">
+            <h2>RESSELER PANEL</h2>
+            <p class="price">Rp 10.000</p>
+            <div class="buttons">
+                <button class="btn btn-whatsapp" onclick="window.open('https://wa.me/6285701881732?text=Halo,%20saya%20tertarik%20dengan%20produk%20RESSELER%20PANEL', '_blank')">
+                    <i class="fab fa-whatsapp"></i> Pesan via WhatsApp
+                </button>
+                <button class="btn btn-telegram" onclick="window.open('https://t.me/Sanjyyyyyy', '_blank')">
+                    <i class="fab fa-telegram"></i> Pesan via Telegram
+                </button>
+                <button class="btn btn-home" onclick="scrollToPayment()">
+                    <i class="fas fa-home"></i> Lihat Pembayaran
+                </button>
+            </div>
+        </div>
+
+        <div class="product">
+            <h2>SC NIKA V14</h2>
+            <p class="price">Rp 20.000</p>
+            <div class="buttons">
+                <button class="btn btn-whatsapp" onclick="window.open('https://wa.me/6285701881732?text=Halo,%20saya%20tertarik%20dengan%20produk%20SC%20NIKA%20V14', '_blank')">
+                    <i class="fab fa-whatsapp"></i> Pesan via WhatsApp
+                </button>
+                <button class="btn btn-telegram" onclick="window.open('https://t.me/Sanjyyyyyy', '_blank')">
+                    <i class="fab fa-telegram"></i> Pesan via Telegram
+                </button>
+                <button class="btn btn-home" onclick="scrollToPayment()">
+                    <i class="fas fa-home"></i> Lihat Pembayaran
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="payment-section" id="payment">
+        <h2>Metode Pembayaran</h2>
+        <div class="payment-methods">
+            <div class="payment-method">
+                <h3>QRIS</h3>
+                <img src="https://files.catbox.moe/okonak.jpg" alt="QRIS Payment">
+                <p>Scan QRIS di atas untuk pembayaran</p>
+            </div>
+            
+            <div class="payment-method">
+                <h3>DANA</h3>
+                <i class="fas fa-wallet" style="font-size: 80px; color: #64b5f6;"></i>
+                <p>083192711644</p>
+            </div>
+            
+            <div class="payment-method">
+                <h3>GOPAY</h3>
+                <i class="fas fa-mobile-alt" style="font-size: 80px; color: #64b5f6;"></i>
+                <p>083192711644</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 Sanjy Store - All rights reserved</p>
+    </footer>
+
+    <script>
+        function scrollToPayment() {
+            document.getElementById('payment').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+    </script>
+</body>
+</html>
